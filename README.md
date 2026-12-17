@@ -6,7 +6,33 @@ It prints as two pieces:
 - **back shell:** cyberpunk styling with the Optic logo, spec text, hazard stripes and CAUTION/WARNING labels
 - **plate:** screws on from the CPZ side and holds the battery in
 
+| Back (what you see) | Inside (CPZ side) |
+|---|---|
+| ![back shell](images/shell-back.png) | ![inside](images/shell-inside.png) |
+| **Plate** | **Two-port version** |
+| ![plate](images/plate.png) | ![two-port](images/shell-2port.png) |
+
 ![port wall](images/port-wall.png)
+
+## Files
+
+GitHub shows `.stl` files as a 3D model you can spin. Click one to view it.
+
+| File | What it is |
+|---|---|
+| [`print/one-port/style-cpz-back.stl`](print/one-port/style-cpz-back.stl) | Back shell, test-printed version |
+| [`print/one-port/style-cpz-plate.stl`](print/one-port/style-cpz-plate.stl) | Plate for it |
+| [`print/one-port/cpz-pack-style.3mf`](print/one-port/cpz-pack-style.3mf) | Both parts on one build plate |
+| [`print/two-port/style-cpz-back-2port.stl`](print/two-port/style-cpz-back-2port.stl) | Back shell, two stacked ports (planned final) |
+| [`print/two-port/style-cpz-plate-2port.stl`](print/two-port/style-cpz-plate-2port.stl) | Plate for it |
+| [`print/gcode/`](print/gcode) | Old CR-10 test slice + its slicer config |
+| [`src/make_styles.py`](src/make_styles.py) | Generator, one-port version |
+| [`src/make_styles-20mm-board.py`](src/make_styles-20mm-board.py) | Generator, two-port version (25 x 20 board) |
+| [`src/make_internals.py`](src/make_internals.py) | Checks the battery, board and ports for clashes |
+| [`src/make_internals_view.py`](src/make_internals_view.py) | Builds `viewer/internals.html` |
+| [`viewer/styles.html`](viewer/styles.html) | 3D viewer of the styled pack (download and open in a browser) |
+| [`viewer/internals.html`](viewer/internals.html) | 3D viewer of the battery, board and ports inside the shell |
+| [`images/`](images) | Renders and fit diagrams |
 
 ## Parts
 
