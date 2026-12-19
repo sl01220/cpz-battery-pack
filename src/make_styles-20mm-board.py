@@ -259,9 +259,12 @@ def make_back():
     # Type-C shaped: rounded ends (socket shell 8.94 x 3.26, corner radius about 1.3), 0.2 mm clearance
     uw, uh, ur = USB_W + 0.4, BRD_PARTS + 0.3, 1.45
     um = CrossSection.square([uw - 2 * ur, uh - 2 * ur], center=True).offset(ur, RND, 2.0, 128)
-    b -= Manifold.extrude(um, 3.0).rotate([90, 0, 90]).translate([-HX - 1, uy, W_PCB + PCB + BRD_PARTS / 2 + 0.02])
-    if os.environ.get('OUT_PORT'):      # second USB-C (5V OUT) stacked on top: small breakout resting on the lower socket
-        b -= Manifold.extrude(um, 3.0).rotate([90, 0, 90]).translate([-HX - 1, uy, W_PCB + PCB + BRD_PARTS + 0.2 + 1.0 + 1.63])
+    if os.environ.get('OUT_PORT'):      # both sockets stacked directly (user, 12-20): ONE opening of twice the height, no filament between them
+        um2 = CrossSection.square([uw - 2 * ur, 2 * BRD_PARTS + 0.4 - 2 * ur], center=True).offset(ur, RND, 2.0, 128)
+        b -= Manifold.extrude(um2, 3.0).rotate([90, 0, 90]).translate([-HX - 1, uy, W_PCB + PCB + BRD_PARTS + 0.02])
+        print(f'port opening: one {uw:.2f} x {2 * BRD_PARTS + 0.4:.2f} hole, w {W_PCB + PCB - 0.18:.2f}..{W_PCB + PCB + 2 * BRD_PARTS + 0.22:.2f}')
+    else:
+        b -= Manifold.extrude(um, 3.0).rotate([90, 0, 90]).translate([-HX - 1, uy, W_PCB + PCB + BRD_PARTS / 2 + 0.02])
     # (v18: no ledge/groove on the top wall; the board simply lies on the floor)
     # floor over the charger band (CPZ side), with the two pin holes in it; the board lies behind it -> print with supports
     L_, T_ = PK_X1 - 0.3, HY - WALL + 0.3
@@ -468,7 +471,7 @@ if __name__ == '__main__':
             sign = CrossSection([[(0.0, -0.1), (2.1, -0.1), (1.05, 1.75)]]) - CrossSection.square([0.32, 0.75]).translate([0.89, 0.5]) \
                 - CrossSection.square([0.32, 0.25]).translate([0.89, 0.1])
             lab = sign + lab.translate([2.6, 0]); lw += 2.6
-            w_top = W_PCB + PCB + BRD_PARTS + 0.2 + 1.0 + 1.63 + (BRD_PARTS + 0.3) / 2     # top edge of the output opening
+            w_top = W_PCB + PCB + 2 * BRD_PARTS + 0.22     # top edge of the (double-height) port opening
             lab = lab.translate([-lw / 2, 0]).mirror([1, 0]).translate([(BR_Y1 + BR_Y2) / 2, w_top + 0.35])
             print(f'5V OUT label: y {lab.bounds()[0]:.1f}..{lab.bounds()[2]:.1f}, w {lab.bounds()[1]:.2f}..{lab.bounds()[3]:.2f} (back edge starts curving at {T - EB:.2f})')
             back -= Manifold.extrude(lab, 1.25).rotate([90, 0, 90]).translate([-HX - 1.0, 0, 0])
