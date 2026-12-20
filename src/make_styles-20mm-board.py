@@ -89,6 +89,8 @@ DW = (T - 13.85) / 2                         # wall decorations stay centred on 
 BR_X1, BR_X2 = -HX + 1.2, -HX + 1.2 + BRD[0]
 BR_Y2 = HY - WALL - 0.3
 BR_Y1 = BR_Y2 - BRD[1]
+PORT_Y = (BR_Y1 + BR_Y2) / 2 + 0.5   # socket centre: +0.5 toward the top edge, from the user's fit photo 12-20 (board pressed to the wall)
+PORT_CLR = 0.4                       # side clearance of the port opening (was 0.2): absorbs photo-measuring error
 PART_W = W_PCB + PCB + BRD_PARTS + 0.3       # highest point of the board's parts, with margin
 
 
@@ -255,9 +257,9 @@ def make_back():
     b -= box(-NOTCH - WALL - 2.5, -9.0, PK_Y2 - 2.5, WALL_Y2 + 2.5, TAB, SKIN_IN) ^ inner
     b -= box(-9.0, 0.0, PK_Y2 - 2.5, WALL_Y2 + 2.5, -1, SKIN_IN) ^ inner     # one continuous face under the notch (no seam line)   # wall follows the rounded notch corner here too
     # the only opening: the USB-C socket itself (0.2 mm clearance round it; the board edge stays hidden)
-    uy = (BR_Y1 + BR_Y2) / 2
+    uy = PORT_Y
     # Type-C shaped: rounded ends (socket shell 8.94 x 3.26, corner radius about 1.3), 0.2 mm clearance
-    uw, uh, ur = USB_W + 0.4, BRD_PARTS + 0.3, 1.45
+    uw, uh, ur = USB_W + 2 * PORT_CLR, BRD_PARTS + 0.3, 1.45
     um = CrossSection.square([uw - 2 * ur, uh - 2 * ur], center=True).offset(ur, RND, 2.0, 128)
     if os.environ.get('OUT_PORT'):      # both sockets stacked directly (user, 12-20): ONE opening of twice the height, no filament between them
         um2 = CrossSection.square([uw - 2 * ur, 2 * BRD_PARTS + 0.4 - 2 * ur], center=True).offset(ur, RND, 2.0, 128)
@@ -472,7 +474,7 @@ if __name__ == '__main__':
                 - CrossSection.square([0.32, 0.25]).translate([0.89, 0.1])
             lab = sign + lab.translate([2.6, 0]); lw += 2.6
             w_top = W_PCB + PCB + 2 * BRD_PARTS + 0.22     # top edge of the (double-height) port opening
-            lab = lab.translate([-lw / 2, 0]).mirror([1, 0]).translate([(BR_Y1 + BR_Y2) / 2, w_top + 0.35])
+            lab = lab.translate([-lw / 2, 0]).mirror([1, 0]).translate([PORT_Y, w_top + 0.35])
             print(f'5V OUT label: y {lab.bounds()[0]:.1f}..{lab.bounds()[2]:.1f}, w {lab.bounds()[1]:.2f}..{lab.bounds()[3]:.2f} (back edge starts curving at {T - EB:.2f})')
             back -= Manifold.extrude(lab, 1.25).rotate([90, 0, 90]).translate([-HX - 1.0, 0, 0])
         # two free-standing accent lines on the top band, outside the panel line (tagged polylines)
@@ -534,7 +536,7 @@ if __name__ == '__main__':
     cs = CrossSection.square([BAT[1] - 2 * r, BAT[2] - 2 * r], center=True).offset(r, RND, 2.0, 128)
     bx = PK_X1 + BAT_IN + BAT_CLR[0] / 2
     bat = Manifold.extrude(cs, BAT[0]).rotate([90, 0, 90]).translate([bx, (PK_Y1 + PK_Y2) / 2, W_B0 + BAT[2] / 2])
-    uy = (BR_Y1 + BR_Y2) / 2
+    uy = PORT_Y
     brd = box(BR_X1, BR_X2, BR_Y1, BR_Y2, W_PCB, W_PCB + PCB) \
         + box(BR_X1 - 0.3, BR_X1 + 7.3, uy - USB_W / 2, uy + USB_W / 2, W_PCB + PCB, W_PCB + PCB + BRD_PARTS) \
         + box(BR_X1 + 8.0, BR_X2 - 1.0, WALL_Y2 + 0.6, BR_Y2 - 1.1, W_PCB + PCB, W_PCB + PCB + 2.5) \
