@@ -52,6 +52,7 @@ GitHub shows `.stl` files as a 3D model you can spin. Click one to view it.
 |---|---|
 | `print/one-port/` | The version that was **test-printed** (13.85 mm thick, board under the battery edge, board Type-C only). `cpz-pack-style.3mf` holds both parts. |
 | `print/two-port/` | **Planned final** (15.45 mm): the 25 × 20 board on the left, the charge port and the "⚠ 5V OUT" port stacked directly on the left wall behind ONE double-height opening (9.7 x 6.8 mm), the battery slid 9 mm. Not final yet: the camera-notch chamfer and the USB-C cut-outs still need fitting to the real board. |
+| `print/two-port/port-test-piece.stl` | Just the port corner of the two-port shell (about 20-25 min), to test the board's sockets in the opening before a full print. Back face down, supports on. |
 | `print/gcode/` | Old CR-10 PLA 0.16 mm test slice and its config, from before the built-in supports. |
 
 **Print settings**
