@@ -91,6 +91,8 @@ BR_Y2 = HY - WALL - 0.3
 BR_Y1 = BR_Y2 - BRD[1]
 PORT_Y = (BR_Y1 + BR_Y2) / 2 + 0.5   # socket centre: +0.5 toward the top edge, from the user's fit photo 12-20 (board pressed to the wall)
 PORT_CLR = 0.4                       # side clearance of the port opening (was 0.2): absorbs photo-measuring error
+STACK_H = 6.6                        # both sockets stacked, measured with calipers 12-22 (user's photo)
+PORT_VCLR = 0.3                      # clearance above and below the socket stack
 PART_W = W_PCB + PCB + BRD_PARTS + 0.3       # highest point of the board's parts, with margin
 
 
@@ -262,9 +264,9 @@ def make_back():
     uw, uh, ur = USB_W + 2 * PORT_CLR, BRD_PARTS + 0.3, 1.45
     um = CrossSection.square([uw - 2 * ur, uh - 2 * ur], center=True).offset(ur, RND, 2.0, 128)
     if os.environ.get('OUT_PORT'):      # both sockets stacked directly (user, 12-20): ONE opening of twice the height, no filament between them
-        um2 = CrossSection.square([uw - 2 * ur, 2 * BRD_PARTS + 0.4 - 2 * ur], center=True).offset(ur, RND, 2.0, 128)
-        b -= Manifold.extrude(um2, 3.0).rotate([90, 0, 90]).translate([-HX - 1, uy, W_PCB + PCB + BRD_PARTS + 0.02])
-        print(f'port opening: one {uw:.2f} x {2 * BRD_PARTS + 0.4:.2f} hole, w {W_PCB + PCB - 0.18:.2f}..{W_PCB + PCB + 2 * BRD_PARTS + 0.22:.2f}')
+        um2 = CrossSection.square([uw - 2 * ur, STACK_H + 2 * PORT_VCLR - 2 * ur], center=True).offset(ur, RND, 2.0, 128)
+        b -= Manifold.extrude(um2, 3.0).rotate([90, 0, 90]).translate([-HX - 1, uy, W_PCB + PCB + STACK_H / 2])
+        print(f'port opening: one {uw:.2f} x {STACK_H + 2 * PORT_VCLR:.2f} hole, w {W_PCB + PCB - PORT_VCLR:.2f}..{W_PCB + PCB + STACK_H + PORT_VCLR:.2f}')
     else:
         b -= Manifold.extrude(um, 3.0).rotate([90, 0, 90]).translate([-HX - 1, uy, W_PCB + PCB + BRD_PARTS / 2 + 0.02])
     # (v18: no ledge/groove on the top wall; the board simply lies on the floor)
@@ -473,7 +475,7 @@ if __name__ == '__main__':
             sign = CrossSection([[(0.0, -0.1), (2.1, -0.1), (1.05, 1.75)]]) - CrossSection.square([0.32, 0.75]).translate([0.89, 0.5]) \
                 - CrossSection.square([0.32, 0.25]).translate([0.89, 0.1])
             lab = sign + lab.translate([2.6, 0]); lw += 2.6
-            w_top = W_PCB + PCB + 2 * BRD_PARTS + 0.22     # top edge of the (double-height) port opening
+            w_top = W_PCB + PCB + STACK_H + PORT_VCLR      # top edge of the (double-height) port opening
             lab = lab.translate([-lw / 2, 0]).mirror([1, 0]).translate([PORT_Y, w_top + 0.35])
             print(f'5V OUT label: y {lab.bounds()[0]:.1f}..{lab.bounds()[2]:.1f}, w {lab.bounds()[1]:.2f}..{lab.bounds()[3]:.2f} (back edge starts curving at {T - EB:.2f})')
             back -= Manifold.extrude(lab, 1.25).rotate([90, 0, 90]).translate([-HX - 1.0, 0, 0])
