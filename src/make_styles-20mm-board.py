@@ -313,7 +313,7 @@ def make_back():
     for x, y in PINS:
         if x < 0:      # plain peg into the CPZ hole, small lead-in chamfer at the tip only
             b += cyl(x, y, -PEG_L + 0.5, 0.01, PEG_D) + cyl(x, y, -PEG_L, -PEG_L + 0.51, PEG_D - 1.0, PEG_D)
-    if not os.environ.get('NO_SUPPORTS'):
+    if os.environ.get('BUILTIN_SUPPORTS'):   # off by default since 12-22: user adds supports in the slicer
         # built-in break-away supports under the two inner floors (user, 12-16): print with the slicer's supports OFF,
         # so nothing gets put in the 0.2 mm grooves of the back face. Thin walls standing on the skin, running towards
         # the open side (pull them out towards the battery), 0.25 air gap under the floor, a low tie bar at the base.

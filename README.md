@@ -55,7 +55,7 @@ GitHub shows `.stl` files as a 3D model you can spin. Click one to view it.
 | `print/gcode/` | Old CR-10 PLA 0.16 mm test slice and its config, from before the built-in supports. |
 
 **Print settings**
-- Print the back face down on the bed, with the slicer's supports **OFF**. The shell has its own break-away supports under the inner floors, so slicer supports would fill the engraved grooves.
+- Print the back face down on the bed, with the slicer's supports **ON** (normal or tree). The files have no supports built in, so the slicer adds them under the two inner floors. If the slicer also puts supports in the engraved grooves on the back, block them there with a support blocker.
 - PLA or PETG. On the Bambu X1C: textured PEI and 0.12 mm layers for the engraving.
 
 ## Source
@@ -69,7 +69,7 @@ STYLE=cpz OUT_PORT=1 python3 make_styles-20mm-board.py    # two-port shell + pla
 python3 make_internals.py && python3 make_internals_view.py   # internals clash check + viewer
 ```
 
-`NO_SUPPORTS=1` leaves out the built-in supports. The labels use Oxanium Bold (SIL OFL, in `src/fonts`), BPreplay Bold and the Terminus console font, which must be installed.
+`BUILTIN_SUPPORTS=1` adds break-away supports under the inner floors to the model (off by default). The labels use Oxanium Bold (SIL OFL, in `src/fonts`), BPreplay Bold and the Terminus console font, which must be installed.
 
 ## Viewers
 `viewer/styles.html` (the styled shell) and `viewer/internals.html` (battery, board and ports in place) open offline in a browser.
